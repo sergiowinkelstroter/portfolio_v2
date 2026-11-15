@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <rect width="720" height="480" rx="18" fill="#112B4A"/>
+  <circle cx="616" cy="82" r="120" fill="#214D76" opacity=".55"/>
+  <text x="56" y="78" fill="#A9C5DE" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">PLANEJAMENTO A DOIS</text>
+  <text x="56" y="128" fill="#fff" font-family="Georgia,serif" font-size="38">Finanças em</text>
+  <text x="56" y="174" fill="#F4C96B" font-family="Georgia,serif" font-size="38">equilíbrio.</text>
+  <rect x="56" y="220" width="608" height="204" rx="12" fill="#F7F6F1"/>
+  <text x="82" y="258" fill="#64748B" font-family="Arial,sans-serif" font-size="13">SALDO PROJETADO</text>
+  <text x="82" y="300" fill="#112B4A" font-family="Arial,sans-serif" font-size="29" font-weight="700">R$ 8.450,00</text>
+  <rect x="82" y="324" width="250" height="10" rx="5" fill="#DFE5E8"/>
+  <rect x="82" y="324" width="176" height="10" rx="5" fill="#4B8A78"/>
+  <rect x="366" y="246" width="270" height="148" rx="10" fill="#fff"/>
+  <text x="388" y="274" fill="#64748B" font-family="Arial,sans-serif" font-size="12">DESPESAS DO MÊS</text>
+  <path d="M390 358 430 330 466 341 509 300 550 316 608 286" stroke="#2D7183" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 358 430 330 466 341 509 300 550 316 608 286V372H390Z" fill="#B8D9D5" opacity=".45"/>
+  <circle cx="608" cy="286" r="6" fill="#F0BC52"/>
+</svg>

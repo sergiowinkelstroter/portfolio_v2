@@ -1,84 +1,42 @@
 import { NavigationViewer } from "@/components/NavigationViewer";
 import { PageContainer } from "@/components/PageContainer";
 import { SectionContainer } from "@/components/SectionContainer";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { projetos } from "@/data/projetos";
 import Image from "next/image";
-import Link from "next/link";
-import { Drawer, DrawerTrigger } from "@/components/ui/drawer";
-import { Button } from "@/components/ui/button";
-import { ProjetoDrawer } from "@/components/ProjetoDrawer";
-import { ArrowRightCircle } from "lucide-react";
 
-export interface Projeto {
-  title: string;
-  description: string;
-  link: string;
-  image: string;
-  tecs: string[];
-  color: string;
-}
+export type { Projeto } from "@/data/projetos";
 
-export default function Servicos() {
+export default function Projetos() {
   return (
     <PageContainer>
-      <div className="flex w-full justify-between px-4 pt-6 sm:px-8">
+      <div className="px-5 pt-6 sm:px-10 lg:px-16">
         <NavigationViewer data={[{ prefix: "Projetos", href: "/projetos" }]} />
-        <Link
-          href="/contatos"
-          className="text-black/50 transition-smooth hover:text-black"
-          aria-label="Próximo: Contatos"
-        >
-          <ArrowRightCircle className="h-5 w-5" />
-        </Link>
       </div>
       <SectionContainer>
-        <h1 className="text-center text-2xl font-bold tracking-tight text-black md:text-3xl">
-          Projetos
-        </h1>
-        <div className="mt-8 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-          {projetos.map((pj) => (
-            <Card
-              key={pj.title}
-              className="overflow-hidden border border-black/10 bg-white shadow-none transition-smooth hover:border-black/20"
-            >
-              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-black">
-                  {pj.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col items-center gap-4">
-                <div
-                  className={`flex h-[280px] w-full max-w-[350px] items-center justify-center rounded-lg border border-black/5 ${pj.color}`}
-                >
-                  <Image
-                    alt={pj.title}
-                    src={pj.image}
-                    width={280}
-                    height={280}
-                    className="rounded-lg object-cover"
-                  />
+        <div className="w-full border-t border-foreground/15 py-10">
+          <p className="font-mono text-[11px] uppercase tracking-[.2em] text-primary">Projetos selecionados</p>
+          <h1 className="font-display mt-3 text-4xl tracking-tight text-foreground md:text-5xl">Trabalho em produção.</h1>
+          <div className="mt-10 grid w-full grid-cols-1 gap-6 lg:grid-cols-2" data-project-list>
+            {projetos.map((project, index) => (
+              <Card key={project.title} data-project-card className="overflow-hidden rounded-none border-foreground/15 bg-[hsl(var(--card))] shadow-none">
+                <div className={`relative flex aspect-[1.8] items-center justify-center overflow-hidden border-b border-foreground/10 ${project.color}`}>
+                  <Image alt={`Identidade visual de ${project.title}`} src={project.image} width={720} height={480} className="h-full w-full object-contain p-6" />
+                  <span className="absolute left-4 top-4 font-mono text-[10px] text-white/70">0{index + 1}</span>
                 </div>
-                <Drawer>
-                  <DrawerTrigger asChild>
-                    <Button className="w-full border border-black/20 bg-black text-white hover:bg-black/90">
-                      Saiba mais
-                    </Button>
-                  </DrawerTrigger>
-                  <ProjetoDrawer projeto={pj} />
-                </Drawer>
-              </CardContent>
-            </Card>
-          ))}
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="font-display text-3xl">{project.title}</h2>
+                  {project.tagline && <p className="mt-2 text-sm font-medium text-primary">{project.tagline}</p>}
+                  <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-foreground/65">{project.description}</p>
+                  {project.highlights && <ul className="mt-4 space-y-2 border-l border-primary/25 pl-4 text-sm leading-relaxed text-foreground/65">
+                    {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>}
+                  <div className="mt-6 flex flex-wrap gap-2">{project.tecs.map((tech) => <span key={tech} className="border border-foreground/10 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-foreground/55">{tech}</span>)}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
-        <Link
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 inline-block text-sm font-medium text-black/60 transition-smooth hover:text-black"
-          href="https://github.com/sergiowinkelstroter"
-        >
-          Ver mais no GitHub →
-        </Link>
       </SectionContainer>
     </PageContainer>
   );

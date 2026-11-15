@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/Header";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const dmSans = localFont({
+  src: "../../public/fonts/DM-Sans-Variable.ttf",
+  weight: "100 1000",
+  display: "swap",
   variable: "--font-dm-sans",
 });
 
 export const metadata: Metadata = {
   title: "Sergio Winkelstroter | Desenvolvedor Full-stack",
+  keywords: ["Sergio Winkelstroter", "desenvolvedor full-stack", "portfólio", "TypeScript", "Next.js"],
   description: "Portfólio e currículo de Sergio Winkelstroter — Desenvolvedor Full-stack",
   icons: {
     icon: "/icon.svg",
@@ -25,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`min-h-screen bg-white font-sans text-black antialiased ${dmSans.className}`}>
+      <body className={`min-h-screen ${dmSans.variable}`}>
         <TooltipProvider>
           <Header />
           {children}

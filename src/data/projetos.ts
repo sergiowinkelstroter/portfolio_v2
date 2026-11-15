@@ -1,51 +1,56 @@
-export const projetos = [
+export interface Projeto {
+  title: string;
+  tagline?: string;
+  description: string;
+  highlights?: string[];
+  link: string;
+  image: string;
+  tecs: string[];
+  color: string;
+}
+
+export const projetos: Projeto[] = [
   {
-    title: "Cash Care",
+    title: "Finanças para Casais",
+    tagline: "Finanças do casal, com clareza e planejamento.",
     description:
-      "Cash Care é um sistema inovador de controle financeiro, desenvolvido para oferecer uma solução completa e acessível para indivíduos e pequenas empresas.",
-    link: "https://cashcare.cloud",
-    image: "/projetos/cashcare.png",
-    tecs: [
-      "Typescript",
-      "Next.js",
-      "TailwindCSS",
-      "Node.js",
-      "PostgreSQL",
-      "Prisma",
+      "O aplicativo organiza as finanças de duas pessoas em um só lugar. Ele reúne cartões, faturas, compras parceladas, entradas, saídas recorrentes e reserva financeira.\n\nAlém de acompanhar os gastos do mês, ajuda a antecipar compromissos e projetar o saldo futuro, incluindo estimativas ajustáveis de despesas variáveis. Assim, fica mais fácil entender para onde o dinheiro vai e planejar os próximos meses.",
+    highlights: [
+      "Acompanhamento de faturas e parcelas por mês.",
+      "Controle de entradas, saídas e despesas recorrentes.",
+      "Análises por categoria e acerto entre o casal.",
+      "Projeções financeiras com estimativas editáveis.",
+      "Gestão de metas e evolução da reserva.",
     ],
-    color: "bg-black",
+    link: "https://finan-sh.vercel.app/",
+    image: "/projetos/financas-casal.svg",
+    tecs: ["Next.js", "TypeScript", "React", "Drizzle ORM", "PostgreSQL"],
+    color: "bg-[#112b4a]",
   },
   {
-    title: "C&S Serviços",
+    title: "Kleonnes Contabilidade",
+    tagline: "Contabilidade e BPO financeiro para pequenas empresas.",
     description:
-      "Sistema de agendamento de serviços gerais para a empresa C&S Serviços. Este sistema permite que clientes agendem serviços diretamente com a empresa, que gerencia a alocação dos prestadores de serviço. O sistema inclui funcionalidades de autenticação e autorização, gestão de agendamentos, além de uma página de configurações para personalização e um painel administrativo para controle total das operações.",
-    link: "https://csservicos.online",
-    image: "/projetos/csservicos.png",
-    tecs: [
-      "Typescript",
-      "Next.js",
-      "Node.js",
-      "TailwindCSS",
-      "PostgreSQL",
-      "Prisma",
+      "Site institucional para apresentar os serviços contábeis e de gestão financeira de Francisco Cleones, contador e especialista em auditoria e controladoria. O site destaca a proposta de assumir a burocracia para que os clientes possam focar no crescimento dos seus negócios.",
+    highlights: [
+      "Contabilidade, impostos, folha de pagamento e conformidade fiscal.",
+      "Abertura e gestão contábil para MEI e declaração de IRPF.",
+      "BPO financeiro com contas a pagar, conciliação e auditoria de cartões.",
+      "Fluxo de caixa e planejamento financeiro para empresas.",
+      "Contato por WhatsApp e email, com atendimento em Açailândia e remoto.",
     ],
-    color: "bg-blue-900",
+    link: "https://kleonnescontabilidade.com.br/",
+    image: "/projetos/kleonnes.svg",
+    tecs: ["Next.js", "React", "Tailwind CSS"],
+    color: "bg-[#dceeff]",
   },
   {
     title: "Waiter APP",
     description:
-      "Waiter APP é um sistema projetado para facilitar a interação entre a equipe de garçons e a cozinha. Com ele, os garçons podem registrar e gerenciar pedidos diretamente de seus dispositivos, e a cozinha recebe as solicitações em tempo real, otimizando o fluxo de trabalho e reduzindo erros. Esse sistema melhora a comunicação entre as equipes, garantindo que os pedidos sejam atendidos de maneira rápida e organizada.",
+      "Sistema para aproximar a equipe de atendimento da cozinha. Os garçons registram e acompanham pedidos pelo celular, enquanto a cozinha recebe as solicitações em tempo real. A comunicação mais direta ajuda a agilizar o serviço e reduzir erros durante o atendimento.",
     link: "https://waiterapp.cloud/",
     image: "/projetos/logo.png",
-    tecs: [
-      "Typescript",
-      "React.js",
-      "Styled Components",
-      "Mongodb",
-      "Node.js",
-      "Socket.io",
-      "Express",
-    ],
+    tecs: ["TypeScript", "React", "Styled Components", "MongoDB", "Node.js", "Socket.io", "Express"],
     color: "bg-red-500",
   },
 ];
