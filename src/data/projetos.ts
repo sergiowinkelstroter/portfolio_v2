@@ -28,6 +28,16 @@ export const projetos: Projeto[] = [
     color: "bg-[#112b4a]",
   },
   {
+    title: "Waiter APP",
+    tagline: "Pedidos em tempo real entre o salão e a cozinha.",
+    description:
+      "Sistema para aproximar a equipe de atendimento da cozinha. Os garçons registram e acompanham pedidos pelo celular, enquanto a cozinha recebe as solicitações em tempo real. A comunicação mais direta ajuda a agilizar o serviço e reduzir erros durante o atendimento.",
+    link: "https://waiterapp.cloud/",
+    image: "/projetos/logo.png",
+    tecs: ["TypeScript", "React", "Styled Components", "MongoDB", "Node.js", "Socket.io", "Express"],
+    color: "bg-red-500",
+  },
+  {
     title: "Kleonnes Contabilidade",
     tagline: "Contabilidade e BPO financeiro para pequenas empresas.",
     description:
@@ -43,14 +53,5 @@ export const projetos: Projeto[] = [
     image: "/projetos/kleonnes.svg",
     tecs: ["Next.js", "React", "Tailwind CSS"],
     color: "bg-[#dceeff]",
-  },
-  {
-    title: "Waiter APP",
-    description:
-      "Sistema para aproximar a equipe de atendimento da cozinha. Os garçons registram e acompanham pedidos pelo celular, enquanto a cozinha recebe as solicitações em tempo real. A comunicação mais direta ajuda a agilizar o serviço e reduzir erros durante o atendimento.",
-    link: "https://waiterapp.cloud/",
-    image: "/projetos/logo.png",
-    tecs: ["TypeScript", "React", "Styled Components", "MongoDB", "Node.js", "Socket.io", "Express"],
-    color: "bg-red-500",
   },
 ];

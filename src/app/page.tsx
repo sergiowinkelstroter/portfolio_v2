@@ -1,121 +1,215 @@
-import { PageContainer } from "@/components/PageContainer";
-import { SectionContainer } from "@/components/SectionContainer";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Plus,
+} from "lucide-react";
 import { skills } from "@/data/skills";
 import { projetos } from "@/data/projetos";
 import { TrajectoryTimeline } from "@/components/TrajectoryTimeline";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
-import Image from "next/image";
+import "./portfolio.css";
 
-const eyebrow = "font-mono text-[11px] uppercase tracking-[.2em] text-primary";
-const title = "font-display text-3xl tracking-tight text-foreground md:text-4xl";
+const github = "https://github.com/sergiowinkelstroter";
+const linkedin = "https://www.linkedin.com/in/sergio-winkelstroter/";
+const email = "mailto:winksousa0@gmail.com";
+
+function Social() {
+  return (
+    <div className="social">
+      <a href={github} aria-label="GitHub">
+        <Github size={20} />
+      </a>
+      <a href={linkedin} aria-label="LinkedIn">
+        <Linkedin size={20} />
+      </a>
+      <a href={email} aria-label="Email">
+        <Mail size={21} />
+      </a>
+    </div>
+  );
+}
 
 export default function Home() {
-  const frontEnd = skills.find((group) => group.title === "Front-end");
-  const backEnd = skills.find((group) => group.title === "Back-end");
-
   return (
-    <PageContainer>
-      <SectionContainer id="top">
-        <div className="flex min-h-[calc(88vh-3.5rem)] flex-col justify-center py-20 md:min-h-[88vh]">
-          <div className="max-w-5xl">
-            <p className={eyebrow} data-hero-reveal>Desenvolvedor full-stack <span className="px-2 text-foreground/30">/</span> Açailândia, MA</p>
-            <h1 className="font-display mt-7 max-w-4xl text-6xl leading-[.98] tracking-[-.055em] text-foreground sm:text-7xl lg:text-[7.5rem]" data-hero-reveal>
-              Olá, eu sou <span className="text-primary">Sergio.</span>
+    <main className="portfolio" id="top">
+      <div className="wrap">
+        <section className="hero">
+          <div className="intro">
+            <p className="kicker">
+              <i /> Desenvolvedor full-stack
+            </p>
+            <h1>
+              Sergio
+              <br />
+              Winkelstroter<span>.</span>
             </h1>
-            <div className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <p className="max-w-2xl text-lg leading-relaxed text-foreground/65 md:text-xl" data-hero-reveal>
-                Transformo problemas do dia a dia em software claro, confiável e feito para durar.
-              </p>
-              <a href="#projetos" className="group inline-flex items-center gap-3 self-start border-b border-primary/40 pb-2 text-sm font-medium text-primary transition-smooth hover:border-primary md:self-end">
-                Conheça meu trabalho <ArrowDown size={16} className="transition-transform group-hover:translate-y-1" />
+            <p className="lead">
+              Crio aplicações web e automatizo processos, da interface ao banco
+              de dados. Hoje, desenvolvo sistemas para cartórios na Sysga.
+            </p>
+            <div className="actions">
+              <a className="pill solid" href="#projetos">
+                Ver projetos <ArrowDown size={18} />
+              </a>
+              <a
+                className="pill"
+                href="/cv.pdf"
+                download="Sergio-Winkelstroter.pdf"
+              >
+                Baixar currículo <Download size={17} />
               </a>
             </div>
+            <div className="meta">
+              <Social />
+              <span>
+                <MapPin size={15} /> Açailândia, MA
+              </span>
+            </div>
           </div>
-          <div className="mt-16 flex items-center gap-5 border-t border-foreground/15 pt-5 text-xs text-foreground/50" data-hero-reveal>
-            <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#237a55]" /> Atualmente na Sysga</span>
-            <span className="h-4 border-l border-foreground/20" />
-            <a href="mailto:winksousa0@gmail.com" className="underline decoration-foreground/25 underline-offset-4 hover:text-primary">Disponível para conversar</a>
+          <div className="art" aria-hidden="true">
+            <Image
+              src="/orbita.webp"
+              alt=""
+              priority
+              unoptimized
+              width={876}
+              height={916}
+            />
           </div>
-        </div>
-      </SectionContainer>
+        </section>
 
-      <SectionContainer id="sobre-mim" items="a">
-        <div className="grid gap-10 border-t border-foreground/15 py-16 md:grid-cols-[.7fr_1.3fr] md:py-24">
-          <div><p className={eyebrow}>01 / Sobre</p><h2 className={`${title} mt-4`}>Código com propósito.</h2></div>
-          <div className="max-w-2xl space-y-5 text-base leading-relaxed text-foreground/70">
-            <p>Sou formado em Sistemas para Internet e trabalho como Desenvolvedor Full-Stack na Sysga — Soluções em Tecnologia. No dia a dia, construo serviços e automações para cartórios e ferramentas internas que tornam processos mais simples e eficientes.</p>
-            <p>Trabalho principalmente com Node.js, TypeScript, Next.js e PostgreSQL. Tenho interesse em arquitetura de software, segurança da informação e inteligência artificial.</p>
-            <a href="/cv.pdf" download="CV.pdf" className="inline-flex items-center gap-2 border-b border-primary/40 pb-1 text-sm font-medium text-primary hover:border-primary">Baixar currículo <ArrowUpRight size={15} /></a>
+        <section id="projetos" className="block-section">
+          <div className="heading">
+            <h2>
+              Projetos selecionados<span>.</span>
+            </h2>
+            <a href={github}>
+              Mais no GitHub <ArrowUpRight size={18} />
+            </a>
           </div>
-        </div>
-      </SectionContainer>
-
-      <SectionContainer id="skills" items="a">
-        <div className="border-t border-foreground/15 py-16 md:py-24">
-          <p className={eyebrow}>02 / Ferramentas</p>
-          <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 className={title}>Tecnologias que uso.</h2><p className="max-w-sm text-sm leading-relaxed text-foreground/55">Uma seleção do que utilizo para tirar produtos do papel e mantê-los funcionando.</p></div>
-          <Tabs defaultValue="front-end" className="mt-9">
-            <TabsList className="h-auto gap-5 rounded-none border-b border-foreground/15 bg-transparent p-0">
-              <TabsTrigger value="front-end" className="rounded-none border-b-2 border-transparent px-0 pb-3 text-sm text-foreground/50 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Front-end</TabsTrigger>
-              <TabsTrigger value="back-end" className="rounded-none border-b-2 border-transparent px-0 pb-3 text-sm text-foreground/50 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Back-end</TabsTrigger>
-            </TabsList>
-            {[["front-end", frontEnd], ["back-end", backEnd]].map(([value, group]) => (
-              <TabsContent key={String(value)} value={String(value)} className="pt-6">
-                <div className="grid grid-cols-2 gap-px border border-foreground/10 bg-foreground/10 sm:grid-cols-3 lg:grid-cols-4">
-                  {group && typeof group === "object" && "items" in group && group.items.map((skill) => <div key={skill.title} className="flex items-center gap-3 bg-[hsl(var(--background))] px-4 py-5 text-sm"><skill.icon className="h-5 w-5 text-primary" /><span>{skill.title}</span></div>)}
-                </div>
-              </TabsContent>
+          <div className="works">
+            {projetos.map((project) => (
+              <article
+                className={
+                  project.image === "/projetos/logo.png" ? "waiter" : undefined
+                }
+                key={project.title}
+              >
+                <a
+                  href={project.link}
+                  className="cover"
+                  aria-label={"Visitar " + project.title}
+                >
+                  <Image src={project.image} width={720} height={480} alt="" />
+                </a>
+                <h3>
+                  <a href={project.link}>
+                    {project.title} <ArrowUpRight />
+                  </a>
+                </h3>
+                <p>{project.tagline || project.description}</p>
+                <details>
+                  <summary>
+                    Detalhes do projeto <Plus size={18} />
+                  </summary>
+                  <p>{project.description}</p>
+                  <ul>
+                    {project.highlights?.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="tags">
+                    {project.tecs.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                  <a href={project.link}>
+                    Visitar projeto <ArrowUpRight size={17} />
+                  </a>
+                </details>
+              </article>
             ))}
-          </Tabs>
-        </div>
-      </SectionContainer>
+          </div>
+        </section>
 
-      <SectionContainer id="projetos" items="a">
-        <div className="border-t border-foreground/15 py-16 md:py-24">
-          <p className={eyebrow}>03 / Seleção</p>
-          <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 className={title}>Projetos em produção.</h2><a href="https://github.com/sergiowinkelstroter" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-primary hover:underline">Mais no GitHub <ArrowUpRight size={15} /></a></div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2" data-project-list>
-            {projetos.map((project, index) => <Card key={project.title} data-project-card className="group overflow-hidden rounded-none border-foreground/15 bg-[hsl(var(--card))] shadow-none">
-                <div className={`relative flex aspect-[1.45] items-center justify-center overflow-hidden border-b border-foreground/10 ${project.color}`}>
-                  <Image alt={project.title} src={project.image} width={420} height={300} className="h-full w-full object-contain p-7" />
-                  <span className="absolute left-4 top-4 font-mono text-[10px] text-white/70">0{index + 1}</span>
+        <section className="block-section split" id="sobre-mim">
+          <h2>
+            Sobre mim<span>.</span>
+          </h2>
+          <div>
+            <p className="bio">
+              Sou formado em Sistemas para Internet. Comecei criando aplicações
+              para pequenos negócios e hoje trabalho na Sysga, em Açailândia, no
+              Maranhão.
+            </p>
+            <p>
+              Na Sysga, desenvolvo serviços para cartórios e ferramentas
+              internas que automatizam tarefas da equipe. Trabalho
+              principalmente com Node.js, TypeScript, Next.js e PostgreSQL.
+            </p>
+            <p>
+              Também estudo arquitetura de software, segurança da informação e
+              inteligência artificial.
+            </p>
+          </div>
+        </section>
+
+        <section className="block-section split" id="skills">
+          <h2>
+            Habilidades<span>.</span>
+          </h2>
+          <div>
+            {skills.map((group) => (
+              <div className="stack" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="tags">
+                  {group.items.map(({ title, icon: Icon }) => (
+                    <span key={title}>
+                      <Icon />
+                      {title}
+                    </span>
+                  ))}
                 </div>
-                <CardContent className="p-5">
-                  <h3 className="font-display text-2xl">{project.title}</h3>
-                  {project.tagline && <p className="mt-2 text-sm font-medium text-primary">{project.tagline}</p>}
-                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-foreground/65">{project.description}</p>
-                  {project.highlights && <ul className="mt-4 space-y-2 border-l border-primary/25 pl-4 text-sm leading-relaxed text-foreground/65">
-                    {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                  </ul>}
-                  <div className="mt-5 flex flex-wrap gap-2">{project.tecs.slice(0, 4).map((tech) => <span key={tech} className="border border-foreground/10 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-foreground/55">{tech}</span>)}</div>
-                </CardContent>
-            </Card>)}
+              </div>
+            ))}
           </div>
-        </div>
-      </SectionContainer>
+        </section>
 
-      <SectionContainer id="experiencia" items="a">
-        <div className="grid gap-10 border-t border-foreground/15 py-16 md:grid-cols-[.7fr_1.3fr] md:py-24">
-          <div><p className={eyebrow}>04 / Trajetória</p><h2 className={`${title} mt-4`}>Experiência.</h2></div>
+        <section className="block-section split" id="experiencia">
+          <h2>
+            Experiência<span>.</span>
+          </h2>
           <TrajectoryTimeline />
-        </div>
-      </SectionContainer>
+        </section>
 
-      <SectionContainer id="contatos">
-        <div className="relative overflow-hidden border-t border-foreground/15 py-16 md:py-24">
-          <p className={eyebrow}>05 / Próximo passo</p>
-          <h2 className="font-display mt-5 max-w-3xl text-5xl leading-[1.03] tracking-tight md:text-7xl">Tem um desafio interessante? <span className="text-primary">Vamos conversar.</span></h2>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href="mailto:winksousa0@gmail.com" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-white transition-smooth hover:bg-primary/90"><Mail size={16} /> Escrever um email <ArrowUpRight size={15} /></a>
-            <a href="https://wa.me/5599991529825" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-foreground/20 px-5 py-3 text-sm font-medium text-foreground/70 transition-smooth hover:border-primary hover:text-primary"><MessageCircle size={17} /> WhatsApp <span className="text-xs">(99) 99152-9825</span></a>
-            <a href="https://github.com/sergiowinkelstroter" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-primary"><Github size={17} /> GitHub</a>
-            <a href="https://www.linkedin.com/in/sergio-winkelstroter/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-primary"><Linkedin size={17} /> LinkedIn</a>
+        <section className="block-section" id="contatos">
+          <h2>
+            Vamos conversar<span>?</span>
+          </h2>
+          <div className="actions">
+            <a className="pill solid" href={email}>
+              <Mail size={18} /> winksousa0@gmail.com
+            </a>
+            <a className="pill" href="https://wa.me/5599991529825">
+              <MessageCircle size={18} /> WhatsApp
+            </a>
           </div>
-          <footer className="mt-20 flex flex-col justify-between gap-3 border-t border-foreground/15 pt-5 text-xs text-foreground/45 sm:flex-row"><span>Sergio Winkelstroter © {new Date().getFullYear()}</span><span>Feito com cuidado em Açailândia, MA.</span></footer>
-        </div>
-      </SectionContainer>
-    </PageContainer>
+        </section>
+        <footer>
+          <small>© {new Date().getFullYear()} Sergio Winkelstroter</small>
+          <Social />
+          <a href="#top">
+            Voltar ao início <ArrowUp size={16} />
+          </a>
+        </footer>
+      </div>
+    </main>
   );
 }
