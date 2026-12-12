@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -30,7 +31,13 @@ export function Header() {
           aria-label="Sergio Winkelstroter, início"
           onClick={() => setOpen(false)}
         >
-          SW<span>.</span>
+          <Image
+            src="/mascote-sw.webp"
+            alt=""
+            width={56}
+            height={56}
+            unoptimized
+          />
         </a>
         <button
           id="toggle"

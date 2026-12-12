@@ -28,12 +28,14 @@
   justify-content: space-between;
 }
 .mark {
-  font-size: 31px;
-  font-weight: 900;
-  letter-spacing: -0.1em;
-  line-height: 1;
+  flex: none;
 }
-.mark span,
+.mark img {
+  display: block;
+  width: 56px;
+  height: auto;
+  filter: drop-shadow(0 0 1px #f9f6f0aa);
+}
 .portfolio :is(h1, h2) span {
   color: var(--ember);
 }
@@ -80,6 +82,9 @@
   .bar {
     height: 68px;
     gap: 15px;
+  }
+  .mark img {
+    width: 48px;
   }
   .bar .pill {
     margin-left: auto;
