@@ -1,3 +1,4 @@
+import { Orbit } from "@/components/Orbit";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -73,16 +74,7 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="art" aria-hidden="true">
-            <Image
-              src="/orbita.webp"
-              alt=""
-              priority
-              unoptimized
-              width={876}
-              height={916}
-            />
-          </div>
+          <Orbit />
         </section>
 
         <section id="projetos" className="block-section">
