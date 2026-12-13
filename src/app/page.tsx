@@ -118,7 +118,7 @@ export default function Home() {
                     ))}
                   </div>
                   <a href={project.link}>
-                    {project.link.startsWith("/") ? "Ver estudo de caso" : "Visitar projeto"} <ArrowUpRight size={17} />
+                    {project.link.startsWith("/") ? "Conhecer o projeto" : "Visitar projeto"} <ArrowUpRight size={17} />
                   </a>
                 </details>
               </article>
