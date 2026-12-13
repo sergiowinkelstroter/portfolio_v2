@@ -11,21 +11,19 @@ export interface Projeto {
 
 export const projetos: Projeto[] = [
   {
-    title: "Finanças para Casais",
-    tagline: "Finanças do casal, com clareza e planejamento.",
+    title: "SW Adv",
+    tagline: "Prazos, processos e atendimento para escritórios de advocacia.",
     description:
-      "O aplicativo organiza as finanças de duas pessoas em um só lugar. Ele reúne cartões, faturas, compras parceladas, entradas, saídas recorrentes e reserva financeira.\n\nAlém de acompanhar os gastos do mês, ajuda a antecipar compromissos e projetar o saldo futuro, incluindo estimativas ajustáveis de despesas variáveis. Assim, fica mais fácil entender para onde o dinheiro vai e planejar os próximos meses.",
+      "Adaptei o sistema de código aberto Rito para criar o SW Adv. No painel Radar, a equipe acompanha os prazos do dia, as intimações e as movimentações dos processos. No celular, reorganizei as informações para que o advogado possa consultar um caso sem percorrer uma tabela na horizontal.",
     highlights: [
-      "Acompanhamento de faturas e parcelas por mês.",
-      "Controle de entradas, saídas e despesas recorrentes.",
-      "Análises por categoria e acerto entre o casal.",
-      "Projeções financeiras com estimativas editáveis.",
-      "Gestão de metas e evolução da reserva.",
+      "Filtro de processos com prazos abertos e ordenação por número ou quantidade de prazos.",
+      "Agenda em lista no celular, com opção de voltar à semana.",
+      "Extrato mensal com entradas, saídas e saldo abaixo do gráfico financeiro.",
     ],
-    link: "https://finan-sh.vercel.app/",
-    image: "/projetos/financas-casal.svg",
-    tecs: ["Next.js", "TypeScript", "React", "Drizzle ORM", "PostgreSQL"],
-    color: "bg-[#112b4a]",
+    link: "/projetos/sw-adv",
+    image: "/projetos/sw-adv-login.png",
+    tecs: ["React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+    color: "bg-[#191715]",
   },
   {
     title: "SW Health",
