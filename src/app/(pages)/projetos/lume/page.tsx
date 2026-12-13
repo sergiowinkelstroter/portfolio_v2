@@ -3,12 +3,12 @@ import { ArrowLeft } from "lucide-react";
 import { projetos } from "@/data/projetos";
 
 export const metadata = {
-  title: "SW Adv | Sergio Winkelstroter",
-  description: "O SW Adv reúne processos, prazos, intimações e compromissos do escritório em um painel de gestão jurídica.",
+  title: "Lume | Sergio Winkelstroter",
+  description: "O Lume ajuda clínicas a organizar consultas, acompanhar a fila de atendimento e registrar pagamentos.",
 };
 
-export default function SwHealth() {
-  const project = projetos.find((item) => item.link === "/projetos/sw-adv")!;
+export default function Lume() {
+  const project = projetos.find((item) => item.link === "/projetos/lume")!;
 
   return (
     <main className="portfolio">
@@ -19,7 +19,7 @@ export default function SwHealth() {
         <header className="my-10 flex items-center justify-between gap-4 md:my-16">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff874b]">
-              Gestão jurídica
+              Gestão clínica
             </p>
             <h1 className="my-4 text-5xl font-semibold tracking-tighter md:text-8xl">
               {project.title}<span>.</span>
@@ -31,20 +31,20 @@ export default function SwHealth() {
           <Image src="/mascote-sw.webp" alt="" width={180} height={180} className="hidden md:block" unoptimized />
         </header>
         <figure>
-          <a href="/projetos/sw-adv-radar.png" aria-label="Ampliar imagem do painel">
-            <Image src="/projetos/sw-adv-radar.png" alt="Radar do escritório com prazos de hoje, intimações e últimos andamentos" width={1440} height={920} priority unoptimized className="w-full rounded-2xl border border-white/15" />
+          <a href={project.image} aria-label="Ampliar imagem do painel">
+            <Image src={project.image} alt="Resumo do dia com indicadores financeiros, agenda e pendências da equipe" width={1440} height={950} priority unoptimized className="w-full rounded-2xl border border-white/15" />
           </a>
           <figcaption className="mt-3 text-sm text-[#bdb9b2]">
-            Radar do SW Adv em tema escuro. As telas usam dados fictícios.
+            Painel do Lume em versão beta. As telas usam dados fictícios.
           </figcaption>
         </figure>
         <section className="my-14 grid items-center gap-10 border-y border-white/15 py-14 md:grid-cols-[1fr_300px]">
           <div className="max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Processos no celular<span>.</span>
+              Da chegada ao pagamento<span>.</span>
             </h2>
             <p className="my-6 text-lg leading-relaxed text-[#d6d0c9]">
-              Antes de uma audiência, o advogado pode conferir pelo celular o que mudou no processo. Cada cartão mostra o número do processo, o cliente, o último andamento, os prazos e o responsável pelo caso.
+              Na agenda do celular, a recepção seleciona o profissional e vê os horários do dia. Em cada consulta, pode marcar a chegada ou a falta do paciente e registrar o pagamento sem sair da agenda.
             </p>
             <ul className="space-y-3 text-[#d6d0c9]">
               {project.highlights?.map((item) => (
@@ -52,7 +52,7 @@ export default function SwHealth() {
               ))}
             </ul>
           </div>
-          <Image src="/projetos/sw-adv-processos.png" alt="Lista de processos no celular com o filtro Com prazo ativo" width={390} height={920} className="mx-auto w-64 rounded-2xl" unoptimized />
+          <Image src="/projetos/sw-health-agenda.png" alt="Agenda mobile com filtros por profissional e ações de atendimento" width={390} height={950} className="mx-auto w-64 rounded-2xl" unoptimized />
         </section>
         <ul className="mb-8 flex flex-wrap gap-2">
           {project.tecs.map((tech) => <li key={tech} className="rounded-full border border-white/20 px-4 py-2 text-sm">{tech}</li>)}
