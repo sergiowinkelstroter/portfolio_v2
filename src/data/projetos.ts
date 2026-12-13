@@ -28,14 +28,19 @@ export const projetos: Projeto[] = [
     color: "bg-[#112b4a]",
   },
   {
-    title: "Waiter APP",
-    tagline: "Pedidos em tempo real entre o salão e a cozinha.",
+    title: "SW Health",
+    tagline: "Agenda, prontuário e financeiro para equipes clínicas.",
     description:
-      "Sistema para aproximar a equipe de atendimento da cozinha. Os garçons registram e acompanham pedidos pelo celular, enquanto a cozinha recebe as solicitações em tempo real. A comunicação mais direta ajuda a agilizar o serviço e reduzir erros durante o atendimento.",
-    link: "https://waiterapp.cloud/",
-    image: "/projetos/logo.png",
-    tecs: ["TypeScript", "React", "Styled Components", "MongoDB", "Node.js", "Socket.io", "Express"],
-    color: "bg-red-500",
+      "Adaptei o sistema de código aberto Pulso para criar o SW Health. Redesenhei o painel para destacar os atendimentos do dia e as pendências da equipe. No celular, reorganizei os filtros da agenda e o extrato financeiro.",
+    highlights: [
+      "Navegação por teclado entre as abas do prontuário.",
+      "Portais de confirmação, pré-triagem e propostas com acesso por link.",
+      "Testes automatizados de interface e restauração de backups criptografados.",
+    ],
+    link: "/projetos/sw-health",
+    image: "/projetos/sw-health-resumo.png",
+    tecs: ["React", "TypeScript", "Node.js", "Express", "SQLite", "Playwright"],
+    color: "bg-[#211c18]",
   },
   {
     title: "Jogo de aventura 2D",

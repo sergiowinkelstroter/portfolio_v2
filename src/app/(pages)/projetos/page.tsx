@@ -16,7 +16,7 @@ export default function Projetos() {
       <SectionContainer>
         <div className="w-full border-t border-foreground/15 py-10">
           <p className="font-mono text-[11px] uppercase tracking-[.2em] text-primary">Projetos selecionados</p>
-          <h1 className="font-display mt-3 text-4xl tracking-tight text-foreground md:text-5xl">Trabalho em produção.</h1>
+          <h1 className="font-display mt-3 text-4xl tracking-tight text-foreground md:text-5xl">Projetos em destaque.</h1>
           <div className="mt-10 grid w-full grid-cols-1 gap-6 lg:grid-cols-2" data-project-list>
             {projetos.map((project, index) => (
               <Card key={project.title} data-project-card className="overflow-hidden rounded-none border-foreground/15 bg-[hsl(var(--card))] shadow-none">
@@ -25,7 +25,7 @@ export default function Projetos() {
                   <span className="absolute left-4 top-4 font-mono text-[10px] text-white/70">0{index + 1}</span>
                 </div>
                 <CardContent className="p-6 md:p-8">
-                  <h2 className="font-display text-3xl">{project.title}</h2>
+                  <h2 className="font-display text-3xl"><a className="hover:underline" href={project.link}>{project.title} ↗</a></h2>
                   {project.tagline && <p className="mt-2 text-sm font-medium text-primary">{project.tagline}</p>}
                   <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-foreground/65">{project.description}</p>
                   {project.highlights && <ul className="mt-4 space-y-2 border-l border-primary/25 pl-4 text-sm leading-relaxed text-foreground/65">

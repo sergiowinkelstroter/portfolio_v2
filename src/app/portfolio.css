@@ -161,6 +161,8 @@ summary {
   gap: 26px;
 }
 .cover {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
   border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 1.5;
@@ -171,13 +173,6 @@ summary {
 }
 .cover:hover img {
   transform: scale(1.045);
-}
-.works .waiter .cover {
-  background: linear-gradient(130deg, #fc504a, #ae1624);
-  justify-content: center;
-}
-.works .waiter img {
-  width: 48%;
 }
 .portfolio h3,
 .portfolio h3 a:not(.pill) {

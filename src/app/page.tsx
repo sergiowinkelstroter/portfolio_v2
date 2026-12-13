@@ -88,12 +88,7 @@ export default function Home() {
           </div>
           <div className="works">
             {projetos.map((project) => (
-              <article
-                className={
-                  project.image === "/projetos/logo.png" ? "waiter" : undefined
-                }
-                key={project.title}
-              >
+              <article key={project.title}>
                 <a
                   href={project.link}
                   className="cover"
@@ -123,7 +118,7 @@ export default function Home() {
                     ))}
                   </div>
                   <a href={project.link}>
-                    Visitar projeto <ArrowUpRight size={17} />
+                    {project.link.startsWith("/") ? "Ver estudo de caso" : "Visitar projeto"} <ArrowUpRight size={17} />
                   </a>
                 </details>
               </article>
