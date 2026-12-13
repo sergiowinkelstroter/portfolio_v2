@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { projetos } from "@/data/projetos";
 
 export const metadata = {
   title: "SW Health | Sergio Winkelstroter",
-  description: "Redesign de um sistema de gestão clínica, da agenda ao prontuário.",
+  description: "O SW Health ajuda clínicas a organizar consultas, acompanhar a fila de atendimento e registrar pagamentos.",
 };
 
 export default function SwHealth() {
@@ -19,7 +19,7 @@ export default function SwHealth() {
         <header className="my-10 flex items-center justify-between gap-4 md:my-16">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff874b]">
-              Estudo de caso · Gestão clínica
+              Gestão clínica
             </p>
             <h1 className="my-4 text-5xl font-semibold tracking-tighter md:text-8xl">
               {project.title}<span>.</span>
@@ -41,10 +41,10 @@ export default function SwHealth() {
         <section className="my-14 grid items-center gap-10 border-y border-white/15 py-14 md:grid-cols-[1fr_300px]">
           <div className="max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              A agenda na palma da mão<span>.</span>
+              Da chegada ao pagamento<span>.</span>
             </h2>
             <p className="my-6 text-lg leading-relaxed text-[#d6d0c9]">
-              Na tela pequena, a data e os filtros disputavam espaço. Separei os controles em linhas e mantive as ações de chegada, falta e pagamento junto de cada atendimento. Assim, a recepção consegue atualizar a fila sem perder de vista o paciente selecionado.
+              Na agenda do celular, a recepção seleciona o profissional e vê os horários do dia. Em cada consulta, pode marcar a chegada ou a falta do paciente e registrar o pagamento sem sair da agenda.
             </p>
             <ul className="space-y-3 text-[#d6d0c9]">
               {project.highlights?.map((item) => (
@@ -57,9 +57,6 @@ export default function SwHealth() {
         <ul className="mb-8 flex flex-wrap gap-2">
           {project.tecs.map((tech) => <li key={tech} className="rounded-full border border-white/20 px-4 py-2 text-sm">{tech}</li>)}
         </ul>
-        <a href="https://github.com/matheusmongarde/pulse" className="inline-flex items-center gap-2 text-[#ff874b]">
-          Projeto original Pulso · Licença MIT <ArrowUpRight size={16} />
-        </a>
       </div>
     </main>
   );

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { projetos } from "@/data/projetos";
 
 export const metadata = {
   title: "SW Adv | Sergio Winkelstroter",
-  description: "Redesign de um sistema jurídico com foco na consulta de prazos e processos pelo celular.",
+  description: "O SW Adv reúne processos, prazos, intimações e compromissos do escritório em um painel de gestão jurídica.",
 };
 
 export default function SwHealth() {
@@ -19,7 +19,7 @@ export default function SwHealth() {
         <header className="my-10 flex items-center justify-between gap-4 md:my-16">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#ff874b]">
-              Estudo de caso · Gestão jurídica
+              Gestão jurídica
             </p>
             <h1 className="my-4 text-5xl font-semibold tracking-tighter md:text-8xl">
               {project.title}<span>.</span>
@@ -41,10 +41,10 @@ export default function SwHealth() {
         <section className="my-14 grid items-center gap-10 border-y border-white/15 py-14 md:grid-cols-[1fr_300px]">
           <div className="max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Um processo por cartão<span>.</span>
+              Processos no celular<span>.</span>
             </h2>
             <p className="my-6 text-lg leading-relaxed text-[#d6d0c9]">
-              Na tabela original, o número do processo ocupava quase toda a largura do celular. Para descobrir o último andamento, era preciso rolar para o lado e perder o número de vista. Reuni o cliente, o andamento, os prazos e o responsável no mesmo cartão.
+              Antes de uma audiência, o advogado pode conferir pelo celular o que mudou no processo. Cada cartão mostra o número do processo, o cliente, o último andamento, os prazos e o responsável pelo caso.
             </p>
             <ul className="space-y-3 text-[#d6d0c9]">
               {project.highlights?.map((item) => (
@@ -57,9 +57,6 @@ export default function SwHealth() {
         <ul className="mb-8 flex flex-wrap gap-2">
           {project.tecs.map((tech) => <li key={tech} className="rounded-full border border-white/20 px-4 py-2 text-sm">{tech}</li>)}
         </ul>
-        <a href="https://github.com/matheusmongarde/rito" className="inline-flex items-center gap-2 text-[#ff874b]">
-          Projeto original Rito · Licença MIT <ArrowUpRight size={16} />
-        </a>
       </div>
     </main>
   );
